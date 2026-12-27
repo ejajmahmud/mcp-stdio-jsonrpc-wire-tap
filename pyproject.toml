@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-stdio-jsonrpc-wire-tap"
+version = "0.1.0"
+description = "Parses raw JSON-RPC 2.0 NDJSON/stdio streams between MCP clients and servers, pairing request IDs to responses, flagging protocol violations, orphaned IDs, and p95 tool latencies"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+mcp-stdio-jsonrpc-wire-tap = "mcp_stdio_jsonrpc_wire_tap.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcp_stdio_jsonrpc_wire_tap*"]
